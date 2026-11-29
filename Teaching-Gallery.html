@@ -309,6 +309,12 @@ if (params.get('view') === 'wix') {
     if (work.hidden) return;
     const grid = yearGrids.find(item => !item.hidden);
     const cards = [...grid.querySelectorAll('.work-card')];
+    const showFullYear = grid.dataset.workYear === '2026';
+    controls.hidden = showFullYear;
+    if (showFullYear) {
+      cards.forEach(card => { card.hidden = false; });
+      return;
+    }
     const preferred = innerWidth <= 525 ? 2 : innerWidth <= 850 ? 4 : 6;
     displayed = Math.min(preferred, cards.length - firstCard);
     do {
