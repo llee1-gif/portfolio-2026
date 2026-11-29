@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lina Lee · 2026 Case Studies</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.site-header{background:#fff;border:0;border-bottom:1px solid #d6e3ef;padding:24px clamp(16px,5vw,50px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+.brand{color:#294567;text-decoration:none;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+.site-header nav{gap:5px 20px;margin:0}.site-header nav>a,.site-header .menu>a{display:inline-block;color:#294567;padding:8px 0;text-decoration:none;font-weight:650}
+.site-header a:hover,.site-header a:focus-visible{color:#0075be;text-decoration:underline}.site-header .menu{position:relative;display:flex;align-items:center;gap:4px}.menu button{background:white;color:#294567;border:0;font:inherit;min-width:24px;min-height:32px;cursor:pointer}.menu button:focus-visible{outline:2px solid #9b6c00}.menu .submenu{position:absolute;left:0;top:100%;white-space:nowrap;z-index:1;background:#fff;border:1px solid #d6e3ef;border-top:3px solid #ffcc33;padding:6px 14px;box-shadow:0 4px 14px #23334822}.submenu a{display:block;padding:5px 0}.mobile{display:none}.demo p{max-width:65ch}
+@media(max-width:690px){.mobile{display:block;margin-left:auto;border:1px solid #c5d6e5;background:white;color:#294567;font:inherit;padding:5px 12px}.site-header nav{width:100%;display:grid;gap:3px}.site-header nav[hidden]{display:none}.site-header .menu{flex-wrap:wrap}.menu .submenu{position:static;width:100%;box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="https://llee52.wixsite.com/linalee-loyola">LINA LEE</a>
+<button class="mobile" type="button" aria-expanded="true" aria-controls="main-nav">Menu</button>
+<nav id="main-nav" aria-label="Main navigation">
+<a href="https://llee52.wixsite.com/linalee-loyola">Home</a>
+<a href="https://llee52.wixsite.com/linalee-loyola/cv">CV</a>
+<div class="menu"><a href="https://llee52.wixsite.com/linalee-loyola/copy-of-web-portfolio-development">Research</a><button type="button" aria-expanded="false" aria-controls="research-menu" aria-label="Research submenu">▾</button><div class="submenu" id="research-menu" hidden><a href="Research-2026.html">2026</a></div></div>
+<div class="menu"><a href="https://llee52.wixsite.com/linalee-loyola/teaching">Teaching</a><button type="button" aria-expanded="false" aria-controls="teaching-menu" aria-label="Teaching submenu">▾</button><div class="submenu" id="teaching-menu" hidden><a href="Teaching-2026.html">2026</a></div></div>
+<div class="menu"><a href="https://llee52.wixsite.com/linalee-loyola/projects">Projects</a><button type="button" aria-expanded="false" aria-controls="projects-menu" aria-label="Projects submenu">▾</button><div class="submenu" id="projects-menu" hidden><a href="Projects-2026.html">2026</a></div></div>
+<div class="menu"><a href="https://llee52.wixsite.com/linalee-loyola/%EB%B3%B5%EC%A0%9C-teaching">Service</a><button type="button" aria-expanded="false" aria-controls="service-menu" aria-label="Service submenu">▾</button><div class="submenu" id="service-menu" hidden><a href="Service-2026.html">2026</a></div></div>
+<a href="https://llee52.wixsite.com/linalee-loyola/contact">About</a>
+</nav>
+</header>
+<main class="demo">
+<h1>2026 Case Studies</h1>
+<p>Research, teaching, design projects, and university service.</p>
+<ul>
+<li><a href="Research-2026.html">Research 2026</a></li>
+<li><a href="Teaching-2026.html">Teaching 2026</a></li>
+<li><a href="Projects-2026.html">Projects 2026</a></li>
+<li><a href="Service-2026.html">Service 2026</a></li>
+</ul>
+</main>
+<script>
+const mobile = document.querySelector(".mobile");
+const buttons = [...document.querySelectorAll(".menu button")];
+const menuState = (button, expanded) => {
+  button.setAttribute("aria-expanded", String(expanded));
+  document.getElementById(button.getAttribute("aria-controls")).hidden = !expanded;
+};
+buttons.forEach(button => button.addEventListener("click", () => {
+  const expanded = button.getAttribute("aria-expanded") === "true";
+  buttons.forEach(item => menuState(item, item === button && !expanded));
+}));
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape") return;
+  const open = buttons.find(button => button.getAttribute("aria-expanded") === "true");
+  if (open) {
+    menuState(open, false);
+    open.focus();
+  }
+});
+const narrow = matchMedia("(max-width: 690px)");
+const adjustMenu = () => menuState(mobile, !narrow.matches);
+narrow.addEventListener("change", adjustMenu);
+mobile.addEventListener("click", () => menuState(mobile, mobile.getAttribute("aria-expanded") !== "true"));
+adjustMenu();
+</script>
+</body>
+</html>

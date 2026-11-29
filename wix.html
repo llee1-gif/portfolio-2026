@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 Selected Work | Lina Lee</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:grid;grid-template-rows:auto auto 1fr;color:#213651;background:white;font:16px/1.45 system-ui,sans-serif}
+header{padding:clamp(16px,4vw,34px);border-top:4px solid #ffcc33;background:#edf3f8}
+h1{margin:0;font-size:clamp(2rem,6vw,3.35rem);line-height:1.08}
+nav{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:9px clamp(12px,4vw,32px);border-bottom:1px solid #d6e3ee}
+a{color:#185981;text-underline-offset:3px}
+nav a{padding:5px 4px;white-space:nowrap;font-weight:650}
+nav a[aria-current]{color:#213651;text-decoration-thickness:3px}
+#open{margin-left:auto;font-size:.875rem;font-weight:500}
+iframe{display:block;width:100%;height:100%;min-height:0;border:0}
+</style>
+</head>
+<body>
+<header><h1>2026 Selected Work</h1></header>
+<nav aria-label="2026 portfolio sections">
+<a href="#research" data-section="research">Research</a>
+<a href="#teaching" data-section="teaching">Teaching</a>
+<a href="#projects" data-section="projects">Projects</a>
+<a href="#service" data-section="service">Service</a>
+<a id="open" href="Research-2026.html" target="_blank" rel="noopener">Open full page ↗</a>
+</nav>
+<iframe id="content" title="Research 2026" src="Research-2026.html" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+<script>
+const sections={research:"Research",teaching:"Teaching",projects:"Projects",service:"Service"};
+const content=document.getElementById("content");
+const openPage=document.getElementById("open");
+const sectionLinks=[...document.querySelectorAll("[data-section]")];
+function markSection(section){
+  const title=sections[section];
+  content.title=title+" 2026";
+  sectionLinks.forEach(link=>{
+    if(link.dataset.section===section) link.setAttribute("aria-current","location");
+    else link.removeAttribute("aria-current");
+  });
+}
+function showSection(){
+  const requested=location.hash.slice(1);
+  const section=Object.hasOwn(sections,requested)?requested:"research";
+  const page=sections[section]+"-2026.html";
+  if(!content.contentWindow.location.pathname.endsWith("/"+page)) content.src=page;
+  openPage.href=page;
+  markSection(section);
+}
+content.addEventListener("load",()=>{
+  try {
+    const locationInFrame=content.contentWindow.location;
+    const section=Object.keys(sections).find(key=>locationInFrame.pathname.endsWith("/"+sections[key]+"-2026.html"));
+    if(section){
+      markSection(section);
+      openPage.href=locationInFrame.href;
+      history.replaceState(null,"","#"+section);
+    }
+  } catch {}
+});
+window.addEventListener("hashchange",showSection);
+showSection();
+</script>
+</body>
+</html>
