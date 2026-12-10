@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Input + Output · Interactive Type Installation</title><base target="_top"><style>:root{--navy:#294567;--blue:#0075be;--gold:#ffcc33;--line:#dce5ec;--muted:#526273;--wash:#f4f7fa}
+*{box-sizing:border-box}html,body{margin:0;background:#fff;color:#263747;font:16px/1.62 Arial,sans-serif}
+main{max-width:880px;margin:auto;padding:34px 32px 56px}
+.eyebrow{color:var(--blue);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin:0}
+.rule{width:52px;height:4px;background:var(--gold);margin:14px 0 22px}
+h1{color:var(--navy);font-size:40px;letter-spacing:-.035em;line-height:1.08;margin:6px 0 0}
+h2{color:var(--navy);font-size:24px;letter-spacing:-.02em;line-height:1.2;margin:44px 0 12px}
+h3{color:var(--navy);font-size:17px;line-height:1.3;margin:0 0 6px}
+p{margin:0 0 14px;max-width:72ch}.lead{font-size:18px;line-height:1.5;max-width:70ch}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+.small{font-size:14px;color:var(--muted)}
+.back{display:inline-block;font-size:14px;font-weight:700;color:var(--navy);text-decoration:none;margin-bottom:22px}.back:hover{color:var(--blue)}
+.meta{margin:24px 0 8px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:150px 1fr;gap:6px 18px;font-size:15px}
+.meta dt{font-weight:700;color:var(--navy)}.meta dd{margin:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:26px 0 8px}
+.facts div{border-top:3px solid var(--gold);padding-top:10px}.facts b{display:block;color:var(--navy);font-size:30px;line-height:1.1;letter-spacing:-.02em}.facts span{font-size:14px;color:var(--muted)}
+figure{margin:18px 0 22px}figure img,figure video{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:var(--wash)}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.45}
+.g2,.g3,.g4{display:grid;gap:14px;margin:18px 0 22px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.g2 figure,.g3 figure,.g4 figure{margin:0}
+.steps{list-style:none;padding:0;margin:18px 0 8px;counter-reset:s}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:0 14px;padding:16px 0;border-top:1px solid var(--line)}
+.steps>li:before{content:counter(s,decimal-leading-zero);font-weight:700;color:var(--blue);font-size:15px;padding-top:1px}
+.steps>li>div>p:last-child{margin-bottom:0}.steps figure{margin:12px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:16px 0 20px}
+.box{background:var(--wash);border-left:3px solid var(--gold);padding:16px 18px}.box p:last-child,.box ul:last-child{margin-bottom:0}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);margin:12px 0}
+.ba>div{padding:14px 16px}.ba>div+div{border-left:1px solid var(--line);background:#f7fbf9}
+.ba b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.frame{position:relative;width:100%;aspect-ratio:16/9;background:#122943;margin:18px 0 8px}
+.frame.tall{aspect-ratio:auto;height:640px}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 18px}
+.btns a{display:inline-block;padding:10px 14px;border:1px solid #bdd2df;background:var(--wash);color:var(--navy);font-weight:700;font-size:14px;text-decoration:none}
+.btns a:hover{border-color:var(--blue);background:#e5f2f8}
+ul{padding-left:20px;margin:10px 0 18px}li{margin:0 0 8px}
+blockquote{margin:30px 0;padding:0 0 0 20px;border-left:4px solid var(--gold);font-size:20px;line-height:1.45;color:var(--navy)}
+blockquote cite{display:block;font-size:14px;font-style:normal;color:var(--muted);margin-top:8px}
+table.why{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:15px}
+table.why th{text-align:left;color:var(--navy);border-bottom:2px solid var(--navy);padding:8px 10px 8px 0}
+table.why td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:top}
+.credits{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;font-size:14px;color:var(--muted)}
+.walk{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;list-style:none;padding:0;margin:14px 0}
+.walk li{margin:0;background:var(--wash);border-top:3px solid var(--gold);padding:8px 4px;text-align:center;font-size:12px;line-height:1.3}
+.walk b{display:block;color:var(--navy);font-size:13px}
+@media(max-width:620px){main{padding:25px 18px 40px}h1{font-size:32px}h2{font-size:22px}.g2,.g3,.g4,.two,.ba,.meta{grid-template-columns:1fr}.ba>div+div{border-left:0;border-top:1px solid var(--line)}.walk{grid-template-columns:repeat(4,1fr)}.frame.tall{height:520px}}
+main{padding-top:0!important}</style></head><body><main><div class="g2"><figure><img src="https://llee1-gif.github.io/portfolio-2026/io--Plan_Two-Walls.jpg" alt="Planned: two walls." loading="eager"><figcaption>Planned: two walls.</figcaption></figure><figure><img src="https://llee1-gif.github.io/portfolio-2026/io--Plan_One-Wall.jpg" alt="For the exhibition: one wall." loading="eager"><figcaption>For the exhibition: one wall.</figcaption></figure></div><h2>Opening night</h2><p><i>input + output</i> opened on November 6, 2026. Visitors of every age stepped up to the wall to find themselves in type.</p><div class="g3"><figure><img src="https://llee1-gif.github.io/portfolio-2026/io--Opening_Young-Visitor.jpg" alt="A young visitor tries Echo Field." loading="eager"><figcaption>A young visitor tries Echo Field.</figcaption></figure><figure><img src="https://llee1-gif.github.io/portfolio-2026/io--Opening_Arm-Sweep.jpg" alt="A full arm sweep." loading="eager"><figcaption>A full arm sweep.</figcaption></figure><figure><img src="https://llee1-gif.github.io/portfolio-2026/io--Opening_Echo-Group.jpg" alt="Echo Field with a group." loading="eager"><figcaption>Echo Field with a group.</figcaption></figure><figure><img src="https://llee1-gif.github.io/portfolio-2026/io--Opening_Parent-Child.jpg" alt="A parent and child." loading="eager"><figcaption>A parent and child.</figcaption></figure><figure><img src="https://llee1-gif.github.io/portfolio-2026/io--Opening_Emit-Rings.jpg" alt="Emit sends rings of type out." loading="eager"><figcaption>Emit sends rings of type out.</figcaption></figure><figure><img src="https://llee1-gif.github.io/portfolio-2026/io--Kiosk_In-Gallery.jpg" alt="The touch panel in the gallery." loading="eager"><figcaption>The touch panel in the gallery.</figcaption></figure></div><h2>What the student learned</h2><table class="why"><tbody><tr><th>What he did</th><th>What it taught</th></tr><tr><td>Started from someone else’s work and asked how to make it his own</td><td>Research as a starting point, not a template</td></tr><tr><td>Sketched eight interactions before choosing three</td><td>Divergent, then convergent thinking</td></tr><tr><td>Rebuilt the panel as its own system</td><td>Systems thinking: what runs where, and why</td></tr><tr><td>Got it running on the department’s older computers</td><td>Designing within real constraints</td></tr><tr><td>Moved to one wall for the show</td><td>Design decisions serve the context</td></tr><tr><td>Built with an AI coding partner from his own drawings</td><td>AI as a tool to carry out ideas, not to have them</td></tr></tbody></table><blockquote>“The feedback that mattered most: Dr. Lina talking through the touch panel and how to make visitors really understand that they are controlling the walls. It made me look at how people move between the walls and the screen as one experience.”<cite>John Zwiers, process book</cite></blockquote><h2>Process book</h2><div class="btns"><a href="https://llee1-gif.github.io/portfolio-2026/io--Input-Output-Process-Book.pdf" target="_blank" rel="noopener">Open John’s 28-page process book (PDF) ↗</a></div><div class="credits"><p>Design and development: John Zwiers · Faculty advisor: Lina Lee, Ph.D. · Exhibition: <i>input + output</i>, the work of Mitch Paone ’04 and DIA, Diboll Design Center</p><a class="back" href="https://llee52.wixsite.com/linalee-loyola/teaching" target="_top" style="margin:6px 0 0">← Teaching</a></div></main></body></html>
